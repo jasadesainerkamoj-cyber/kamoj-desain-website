@@ -1,98 +1,107 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KamOj - Menu</title>
+<title>KamOj - Desain Grafis & Pengembangan Web</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#000;color:#fff}
-/* GARIS 3 ATAS KANAN */
-#btn{position:fixed;top:15px;right:15px;font-size:28px;background:#e60000;color:#fff;padding:5px 14px;border-radius:8px;cursor:pointer;z-index:9999}
-#menu{display:none;position:fixed;top:0;right:0;width:280px;height:100%;background:#111;padding:20px;z-index:10000}
-#menu a{display:block;color:#fff;text-decoration:none;padding:16px 0;border-bottom:1px solid #333;font-size:18px}
-#menu span{color:#fff;font-size:24px;cursor:pointer;float:right}
-.page{display:none;padding:80px 20px 40px;max-width:800px;margin:auto}
-.page.active{display:block}
-h1{color:#e60000;margin-bottom:15px}
-h2{margin:20px 0 10px}
-p,li{line-height:1.7;margin-bottom:10px;color:#ddd}
-.card{background:#111;padding:15px;border-radius:10px;margin-bottom:12px;border-left:4px solid #e60000}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#0a0a0a;color:#fff}
+  a{color:#fff;text-decoration:none}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;position:sticky;top:0;background:#0a0a0a;z-index:100;border-bottom:1px solid #222}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:26px;letter-spacing:1px}
+  .logo span{color:#ff0000}
+  .logo small{display:block;font-size:10px;letter-spacing:4px;color:#aaa;font-weight:400}
+  .hamburger{cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:8px}
+  .hamburger span{display:block;width:30px;height:3px;background:#fff;border-radius:2px}
+  .menu{display:none;position:absolute;top:70px;right:15px;background:#111;border:1px solid #333;border-radius:12px;width:230px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+  .menu.show{display:block}
+  .menu a{display:block;padding:15px 18px;border-bottom:1px solid #222;font-size:15px}
+  .menu a:last-child{background:#ff0000;font-weight:700;border:none}
+  .hero{text-align:center;padding:50px 20px 20px}
+  .hero h1{font-size:38px;line-height:1.1}
+  .hero h1 span{color:#ff0000}
+  .hero p{color:#aaa;margin-top:12px;font-size:15px;line-height:1.6}
+  .btn{display:inline-block;background:#ff0000;padding:13px 28px;border-radius:30px;font-weight:700;margin-top:20px}
+  .services{display:grid;grid-template-columns:1fr;gap:16px;padding:25px 18px;max-width:1000px;margin:auto}
+  @media(min-width:700px){.services{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:#141414;border:1px solid #262626;border-radius:16px;padding:22px}
+  .card .num{color:#ff0000;font-weight:900;font-size:13px}
+  .card h3{margin:10px 0 8px;font-size:20px}
+  .card p{color:#aaa;font-size:14px;line-height:1.6}
+  .card ul{margin-top:12px;list-style:none;color:#ddd;font-size:14px;line-height:1.9}
+  section{padding:35px 18px;max-width:1000px;margin:auto}
+  section h2{font-size:26px;margin-bottom:12px}
+  section h2 span{color:#ff0000}
+  section p{color:#bbb;line-height:1.7;font-size:15px}
+  .box{background:#141414;border:1px solid #262626;border-radius:16px;padding:20px;margin-top:16px}
+  .stats{display:flex;gap:12px;margin-top:16px;text-align:center}
+  .stats div{flex:1;background:#1a1a1a;border-radius:12px;padding:14px 5px}
+  .stats b{font-size:20px;color:#ff0000;display:block}
+  .stats small{color:#aaa;font-size:12px}
+  .layanan-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+  .layanan-list div{background:#1a1a1a;border:1px solid #262626;border-radius:12px;padding:14px;font-size:14px}
+  footer{text-align:center;padding:30px 15px;color:#777;font-size:13px;border-top:1px solid #222;margin-top:20px}
+  footer b{color:#fff}
+  .wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:14px 20px;border-radius:30px;font-weight:700;box-shadow:0 5px 20px rgba(0,0,0,.5);z-index:99}
 </style>
 </head>
 <body>
-
-<div id="btn" onclick="buka()">☰</div>
-<div id="menu">
-<span onclick="tutup()">✕</span><br><br>
-<a href="#" onclick="pindah('about')">About KamOj</a>
-<a href="#" onclick="pindah('portfolio')">Our Portfolio</a>
-<a href="#" onclick="pindah('team')">Our Team</a>
-<a href="#" onclick="pindah('bisnis')">Business Development</a>
+<header>
+  <div class="logo"><div>KAM<span>OJ</span><small>BLACKHARD</small></div></div>
+  <div style="position:relative">
+    <div class="hamburger" onclick="document.getElementById('menu').classList.toggle('show')"><span></span><span></span><span></span></div>
+    <div class="menu" id="menu">
+      <a href="#tentang">Tentang Kami</a>
+      <a href="#layanan">Layanan Kami</a>
+      <a href="#mitra">Gabung Jadi Mitra</a>
+    </div>
+  </div>
+</header>
+<div class="hero">
+  <h1>Bangun Brand<br><span>Impianmu</span> Bersama KamOj</h1>
+  <p>Desain Grafis, Pengembangan Web & Branding.<br>Profesional, Cepat, dan Terpercaya.</p>
+  <a class="btn" href="#layanan">Lihat Layanan →</a>
 </div>
-
-<!-- HALAMAN 1 -->
-<div id="about" class="page active">
-<h1>About KamOj</h1>
-<p>KamOj adalah jasa desain grafis dari Timika, Papua. Dibuat dari Kamora, untuk bantu UMKM di Papua punya desain yang bagus, modern, dan terjangkau.</p>
-<h2>Visi</h2>
-<p>Semua usaha di Papua bisa punya brand yang keren, gak kalah sama usaha di kota besar.</p>
-<h2>Misi</h2>
-<li>1. Bikin desain yang cepat, rapi, dan terjangkau</li>
-<li>2. Bantu UMKM di Papua naik kelas lewat branding</li>
-<li>3. Kerja 100% remote, tapi tetap dekat sama klien lewat WhatsApp</li>
-<h2>Pendiri</h2>
-<p>Pendiri KamOj belajar desain sendiri selama 6 bulan, dan bangun KamOj dari nol tanpa modal.</p>
+<div class="services">
+  <div class="card"><div class="num">01</div><h3>Desain Grafis</h3><p>Desain yang bikin brand kamu keliatan mahal & dipercaya.</p><ul><li>✓ Logo Design</li><li>✓ Poster & Banner</li><li>✓ Feed Instagram</li></ul></div>
+  <div class="card" style="border-color:#ff0000"><div class="num">02</div><h3>Pengembangan Web</h3><p>Website cepat, rapi, dan langsung muncul di Google.</p><ul><li>✓ Website Company Profile</li><li>✓ Landing Page</li><li>✓ SEO Friendly</li></ul></div>
+  <div class="card"><div class="num">03</div><h3>Branding & Social Media</h3><p>Bangun identitas brand yang konsisten & gampang diingat.</p><ul><li>✓ Branding Kit</li><li>✓ Konten Kreatif</li><li>✓ Manajemen Sosmed</li></ul></div>
 </div>
-
-<!-- HALAMAN 2 -->
-<div id="portfolio" class="page">
-<h1>Our Portfolio</h1>
-<div class="card"><b>Logo & Branding</b><br>Logo untuk UMKM, usaha, dan komunitas</div>
-<div class="card"><b>Poster & Materi Promo</b><br>Poster, banner, flyer untuk promosi</div>
-<div class="card"><b>Kaos & Merchandise</b><br>Desain kaos & merchandise (desain aja)</div>
-<div class="card"><b>Jersey Tim</b><br>Jersey untuk tim olahraga, komunitas, dan gaming</div>
-<div class="card"><b>Logo & Company Profile</b><br>Company profile untuk usaha yang mau naik kelas</div>
-<p>Harga mulai Rp 50.000, sudah termasuk 2x revisi.</p>
-</div>
-
-<!-- HALAMAN 3 -->
-<div id="team" class="page">
-<h1>Our Team</h1>
-<p>Tim KamOj kerja 100% remote. Kerja dari tempat masing-masing, tapi tetap satu tim.</p>
-<h2>Struktur Tim</h2>
-<div class="card"><b>Founder / Desainer Utama</b><br>KamOj</div>
-<div class="card"><b>Tim Desain Remote</b><br>Tim desain pendukung</div>
-<h2>Kemampuan Tim</h2>
-<li>Desain Logo & Branding</li>
-<li>Desain Poster, Banner, & Materi Promo</li>
-<li>Desain Kaos, Merchandise, & Jersey</li>
-<li>Desain Company Profile</li>
-</div>
-
-<!-- HALAMAN 4 -->
-<div id="bisnis" class="page">
-<h1>Business Development</h1>
-<h2>Model Bisnis</h2>
-<p>Klien chat di WhatsApp -> Sepakat harga -> Bayar DP 50% -> Kami kerjakan -> Revisi 2x -> Lunasi sisa -> Terima file akhir (PNG + file kerja).</p>
-<h2>Perkembangan</h2>
-<li>Sudah 6 bulan berjalan sebagai jasa desain</li>
-<li>Melayani klien dari Timika dan Papua lewat WhatsApp</li>
-<li>Semua order lewat online, tanpa kantor</li>
-<h2>Rencana Ekspansi</h2>
-<li>1. Pisahkan KamOj Desainer dan OJOL KamOj biar gak bingung</li>
-<li>2. Tambah portfolio di website biar klien makin percaya</li>
-<li>3. Tambah layanan Company Profile</li>
-</div>
-
+<section id="tentang">
+  <h2>Tentang <span>Kami</span></h2>
+  <p><b>KamOj BlackHard</b> adalah perusahaan jasa kreatif yang bergerak di bidang Desain Grafis dan Pengembangan Web. Kami membantu UMKM, komunitas, dan perusahaan untuk membangun brand yang kuat dan profesional di dunia digital.</p>
+  <div class="box"><b>Visi:</b> Menjadi partner kreatif terbaik di Indonesia Timur & Indonesia.<br><br><b>Misi:</b><br>1. Memberikan desain berkualitas dengan harga terjangkau<br>2. Membantu UMKM naik kelas lewat digital<br>3. Membangun tim kreatif anak muda Papua & Indonesia</div>
+  <div class="stats"><div><b>100+</b><small>Proyek Selesai</small></div><div><b>50+</b><small>Klien Puas</small></div><div><b>5+</b><small>Tahun Pengalaman</small></div></div>
+</section>
+<section id="layanan">
+  <h2>Layanan <span>Kami</span></h2>
+  <p>Semua layanan Desain Grafis untuk kebutuhan bisnis kamu:</p>
+  <div class="layanan-list">
+    <div>🎨 <b>Logo Design</b><br><span style="color:#aaa">Logo profesional + file master</span></div>
+    <div>🖼️ <b>Poster Design</b><br><span style="color:#aaa">Poster promo & event</span></div>
+    <div>📢 <b>Banner Design</b><br><span style="color:#aaa">Banner, Spanduk, X-Banner</span></div>
+    <div>📱 <b>Social Media Design</b><br><span style="color:#aaa">Feed IG, Story, Thumbnail</span></div>
+    <div>📦 <b>Branding</b><br><span style="color:#aaa">Kartu Nama, Kemasan, dll</span></div>
+    <div>🌐 <b>Web Design</b><br><span style="color:#aaa">Landing Page & Company Profile</span></div>
+  </div>
+</section>
+<section id="mitra">
+  <h2>Gabung Jadi <span>Mitra</span></h2>
+  <p>Mau jadi bagian dari <b>Tim Desain & Pengembangan KamOj</b>? Kami buka kesempatan buat kamu yang punya skill desain, coding, atau marketing untuk gabung & bertumbuh bareng!</p>
+  <div class="box"><b>Keuntungan Jadi Mitra:</b><br><br>✓ Dapat proyek rutin dari KamOj<br>✓ Belajar bareng tim profesional<br>✓ Penghasilan sesuai skill & proyek<br>✓ Portofolio makin kuat<br><br>
+  <a class="btn" href="https://wa.me/628134595671?text=Halo%20KamOj,%20saya%20mau%20gabung%20jadi%20mitra%20tim%20desain%20dan%20pengembangan">Gabung Sekarang →</a>
+  </div>
+</section>
+<a class="wa-float" href="https://wa.me/628134595671?text=Halo%20KamOj,%20saya%20mau%20order%20desain">💬 Chat WA</a>
+<footer><b>KAMOJ BLACKHARD</b><br>kamoj.blackhard.my.id | WA 0813-4595-671<br><br>© 2026 KamOj. All Rights Reserved.</footer>
 <script>
-function buka(){document.getElementById('menu').style.display='block'}
-function tutup(){document.getElementById('menu').style.display='none'}
-function pindah(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  tutup(); window.scrollTo(0,0);
-}
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.hamburger') && !e.target.closest('.menu')){
+      document.getElementById('menu').classList.remove('show');
+    }
+  });
 </script>
 </body>
 </html>
